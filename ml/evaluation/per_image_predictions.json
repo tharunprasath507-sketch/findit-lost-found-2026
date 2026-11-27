@@ -1,0 +1,506 @@
+[
+  {
+    "filename": "bags_test_0001.jpg",
+    "ground_truth": "bags",
+    "predicted_class": "bags",
+    "confidence_percent": 68.27,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "bags",
+        "confidence": 68.27
+      },
+      {
+        "class": "keys",
+        "confidence": 13.53
+      },
+      {
+        "class": "watches",
+        "confidence": 10.42
+      }
+    ]
+  },
+  {
+    "filename": "bags_test_0002.jpg",
+    "ground_truth": "bags",
+    "predicted_class": "bags",
+    "confidence_percent": 98.57,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "bags",
+        "confidence": 98.57
+      },
+      {
+        "class": "watches",
+        "confidence": 0.55
+      },
+      {
+        "class": "bottles",
+        "confidence": 0.25
+      }
+    ]
+  },
+  {
+    "filename": "bags_test_0003.jpg",
+    "ground_truth": "bags",
+    "predicted_class": "bottles",
+    "confidence_percent": 55.65,
+    "is_correct": false,
+    "top_3": [
+      {
+        "class": "bottles",
+        "confidence": 55.65
+      },
+      {
+        "class": "bags",
+        "confidence": 31.79
+      },
+      {
+        "class": "keys",
+        "confidence": 9.2
+      }
+    ]
+  },
+  {
+    "filename": "books_test_0001.jpg",
+    "ground_truth": "books",
+    "predicted_class": "books",
+    "confidence_percent": 96.14,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "books",
+        "confidence": 96.14
+      },
+      {
+        "class": "keys",
+        "confidence": 0.91
+      },
+      {
+        "class": "bags",
+        "confidence": 0.78
+      }
+    ]
+  },
+  {
+    "filename": "books_test_0002.jpg",
+    "ground_truth": "books",
+    "predicted_class": "watches",
+    "confidence_percent": 59.37,
+    "is_correct": false,
+    "top_3": [
+      {
+        "class": "watches",
+        "confidence": 59.37
+      },
+      {
+        "class": "mobile_phones",
+        "confidence": 22.13
+      },
+      {
+        "class": "books",
+        "confidence": 5.01
+      }
+    ]
+  },
+  {
+    "filename": "books_test_0003.jpg",
+    "ground_truth": "books",
+    "predicted_class": "books",
+    "confidence_percent": 71.1,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "books",
+        "confidence": 71.1
+      },
+      {
+        "class": "mobile_phones",
+        "confidence": 9.17
+      },
+      {
+        "class": "wallets",
+        "confidence": 8.09
+      }
+    ]
+  },
+  {
+    "filename": "bottles_test_0001.jpg",
+    "ground_truth": "bottles",
+    "predicted_class": "bottles",
+    "confidence_percent": 44.72,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "bottles",
+        "confidence": 44.72
+      },
+      {
+        "class": "wallets",
+        "confidence": 11.77
+      },
+      {
+        "class": "bags",
+        "confidence": 8.97
+      }
+    ]
+  },
+  {
+    "filename": "bottles_test_0002.jpg",
+    "ground_truth": "bottles",
+    "predicted_class": "bottles",
+    "confidence_percent": 94.43,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "bottles",
+        "confidence": 94.43
+      },
+      {
+        "class": "watches",
+        "confidence": 2.26
+      },
+      {
+        "class": "mobile_phones",
+        "confidence": 0.67
+      }
+    ]
+  },
+  {
+    "filename": "bottles_test_0003.jpg",
+    "ground_truth": "bottles",
+    "predicted_class": "bottles",
+    "confidence_percent": 69.06,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "bottles",
+        "confidence": 69.06
+      },
+      {
+        "class": "books",
+        "confidence": 12.3
+      },
+      {
+        "class": "keys",
+        "confidence": 5.51
+      }
+    ]
+  },
+  {
+    "filename": "keys_test_0001.jpg",
+    "ground_truth": "keys",
+    "predicted_class": "bags",
+    "confidence_percent": 69.72,
+    "is_correct": false,
+    "top_3": [
+      {
+        "class": "bags",
+        "confidence": 69.72
+      },
+      {
+        "class": "keys",
+        "confidence": 13.8
+      },
+      {
+        "class": "watches",
+        "confidence": 6.29
+      }
+    ]
+  },
+  {
+    "filename": "keys_test_0002.jpg",
+    "ground_truth": "keys",
+    "predicted_class": "keys",
+    "confidence_percent": 98.3,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "keys",
+        "confidence": 98.3
+      },
+      {
+        "class": "bags",
+        "confidence": 0.38
+      },
+      {
+        "class": "bottles",
+        "confidence": 0.35
+      }
+    ]
+  },
+  {
+    "filename": "keys_test_0003.jpg",
+    "ground_truth": "keys",
+    "predicted_class": "mobile_phones",
+    "confidence_percent": 82.5,
+    "is_correct": false,
+    "top_3": [
+      {
+        "class": "mobile_phones",
+        "confidence": 82.5
+      },
+      {
+        "class": "keys",
+        "confidence": 4.29
+      },
+      {
+        "class": "watches",
+        "confidence": 4.15
+      }
+    ]
+  },
+  {
+    "filename": "laptops_test_0001.jpg",
+    "ground_truth": "laptops",
+    "predicted_class": "books",
+    "confidence_percent": 46.35,
+    "is_correct": false,
+    "top_3": [
+      {
+        "class": "books",
+        "confidence": 46.35
+      },
+      {
+        "class": "wallets",
+        "confidence": 36.3
+      },
+      {
+        "class": "mobile_phones",
+        "confidence": 9.67
+      }
+    ]
+  },
+  {
+    "filename": "laptops_test_0002.jpg",
+    "ground_truth": "laptops",
+    "predicted_class": "laptops",
+    "confidence_percent": 45.9,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "laptops",
+        "confidence": 45.9
+      },
+      {
+        "class": "keys",
+        "confidence": 20.84
+      },
+      {
+        "class": "mobile_phones",
+        "confidence": 12.55
+      }
+    ]
+  },
+  {
+    "filename": "laptops_test_0003.jpg",
+    "ground_truth": "laptops",
+    "predicted_class": "laptops",
+    "confidence_percent": 73.25,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "laptops",
+        "confidence": 73.25
+      },
+      {
+        "class": "mobile_phones",
+        "confidence": 7.57
+      },
+      {
+        "class": "watches",
+        "confidence": 7.16
+      }
+    ]
+  },
+  {
+    "filename": "mobile_phones_test_0001.jpg",
+    "ground_truth": "mobile_phones",
+    "predicted_class": "watches",
+    "confidence_percent": 72.31,
+    "is_correct": false,
+    "top_3": [
+      {
+        "class": "watches",
+        "confidence": 72.31
+      },
+      {
+        "class": "bags",
+        "confidence": 11.83
+      },
+      {
+        "class": "laptops",
+        "confidence": 6.14
+      }
+    ]
+  },
+  {
+    "filename": "mobile_phones_test_0002.jpg",
+    "ground_truth": "mobile_phones",
+    "predicted_class": "mobile_phones",
+    "confidence_percent": 91.19,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "mobile_phones",
+        "confidence": 91.19
+      },
+      {
+        "class": "watches",
+        "confidence": 2.48
+      },
+      {
+        "class": "books",
+        "confidence": 2.41
+      }
+    ]
+  },
+  {
+    "filename": "mobile_phones_test_0003.jpg",
+    "ground_truth": "mobile_phones",
+    "predicted_class": "books",
+    "confidence_percent": 97.19,
+    "is_correct": false,
+    "top_3": [
+      {
+        "class": "books",
+        "confidence": 97.19
+      },
+      {
+        "class": "bottles",
+        "confidence": 0.8
+      },
+      {
+        "class": "mobile_phones",
+        "confidence": 0.43
+      }
+    ]
+  },
+  {
+    "filename": "wallets_test_0001.jpg",
+    "ground_truth": "wallets",
+    "predicted_class": "wallets",
+    "confidence_percent": 96.91,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "wallets",
+        "confidence": 96.91
+      },
+      {
+        "class": "bags",
+        "confidence": 0.67
+      },
+      {
+        "class": "mobile_phones",
+        "confidence": 0.5
+      }
+    ]
+  },
+  {
+    "filename": "wallets_test_0002.jpg",
+    "ground_truth": "wallets",
+    "predicted_class": "wallets",
+    "confidence_percent": 24.98,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "wallets",
+        "confidence": 24.98
+      },
+      {
+        "class": "mobile_phones",
+        "confidence": 17.16
+      },
+      {
+        "class": "bottles",
+        "confidence": 14.72
+      }
+    ]
+  },
+  {
+    "filename": "wallets_test_0003.jpg",
+    "ground_truth": "wallets",
+    "predicted_class": "wallets",
+    "confidence_percent": 97.89,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "wallets",
+        "confidence": 97.89
+      },
+      {
+        "class": "books",
+        "confidence": 0.52
+      },
+      {
+        "class": "mobile_phones",
+        "confidence": 0.34
+      }
+    ]
+  },
+  {
+    "filename": "watches_test_0001.jpg",
+    "ground_truth": "watches",
+    "predicted_class": "watches",
+    "confidence_percent": 96.95,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "watches",
+        "confidence": 96.95
+      },
+      {
+        "class": "bags",
+        "confidence": 0.58
+      },
+      {
+        "class": "mobile_phones",
+        "confidence": 0.54
+      }
+    ]
+  },
+  {
+    "filename": "watches_test_0002.jpg",
+    "ground_truth": "watches",
+    "predicted_class": "watches",
+    "confidence_percent": 98.69,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "watches",
+        "confidence": 98.69
+      },
+      {
+        "class": "bags",
+        "confidence": 0.32
+      },
+      {
+        "class": "keys",
+        "confidence": 0.27
+      }
+    ]
+  },
+  {
+    "filename": "watches_test_0003.jpg",
+    "ground_truth": "watches",
+    "predicted_class": "watches",
+    "confidence_percent": 67.55,
+    "is_correct": true,
+    "top_3": [
+      {
+        "class": "watches",
+        "confidence": 67.55
+      },
+      {
+        "class": "books",
+        "confidence": 6.97
+      },
+      {
+        "class": "keys",
+        "confidence": 6.71
+      }
+    ]
+  }
+]

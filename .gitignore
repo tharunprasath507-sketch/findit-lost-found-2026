@@ -1,0 +1,20 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules/
+dist/
+
+# Machine Learning Dataset & Artifacts
+ml/data/raw/
+ml/data/processed/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+*.pth
+*.pt
+
+!ml/models/best_model.pth

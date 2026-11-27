@@ -1,0 +1,26 @@
+{
+  "diagnostics": {
+    "train_accuracy_percent": 99.11,
+    "val_accuracy_percent": 75.0,
+    "test_accuracy_percent": 70.83,
+    "train_loss": 0.3101,
+    "val_loss": 1.0438,
+    "train_to_val_accuracy_gap_percent": 24.11,
+    "train_to_test_accuracy_gap_percent": 28.28,
+    "val_to_test_accuracy_gap_percent": 4.17,
+    "loss_gap": 0.7337,
+    "assessment": "Moderate Overfitting (Expected with Small Sample Size)",
+    "status_code": "MODERATE_VARIANCE"
+  },
+  "key_findings": [
+    "Train Accuracy: 99.11% | Val Accuracy: 75.00% | Test Accuracy: 70.83%.",
+    "The generalization gap between Training and Unseen Test accuracy is 28.28 percentage points.",
+    "The gap between Validation and Test accuracy is minimal (4.17%), indicating consistent performance across separate unseen sets.",
+    "Validation loss (1.0438) is higher than training loss (0.3101), reflecting the high-capacity feature representations of MobileNetV2 adapting to a compact sample of 14 images/class."
+  ],
+  "mitigation_recommendations": [
+    "Dataset Expansion: Augment current 14 images/class to 100+ images/class using larger benchmarks (COCO / Open Images V7).",
+    "Dropout Regularization: Keep head dropout at p=0.3 to prevent co-adaptation of features.",
+    "Weight Decay & Label Smoothing: Retained AdamW weight decay (1e-4) and label smoothing (0.05) to penalize overconfident predictions."
+  ]
+}

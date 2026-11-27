@@ -1,0 +1,148 @@
+{
+  "dataset_name": "FindIt AI - Everyday Objects Dataset",
+  "target_categories": [
+    "bags",
+    "mobile_phones",
+    "laptops",
+    "books",
+    "watches",
+    "bottles",
+    "keys",
+    "wallets"
+  ],
+  "num_classes": 8,
+  "target_image_size": [
+    224,
+    224
+  ],
+  "color_channels": 3,
+  "color_mode": "RGB",
+  "aspect_ratio_mode": "letterbox_padding (128,128,128)",
+  "split_ratio_target": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "random_seed": 42,
+  "duplicate_prevention_verified": true,
+  "cross_split_overlaps": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "dataset_totals": {
+    "total_images": 160,
+    "train_images": 112,
+    "val_images": 24,
+    "test_images": 24,
+    "train_percent": 70.0,
+    "val_percent": 15.0,
+    "test_percent": 15.0
+  },
+  "normalization": {
+    "channel_mean_rgb": [
+      0.5319,
+      0.4996,
+      0.4826
+    ],
+    "channel_std_rgb": [
+      0.2129,
+      0.2119,
+      0.221
+    ],
+    "imagenet_comparison": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    }
+  },
+  "categories_summary": {
+    "bags": {
+      "category": "bags",
+      "raw_count": 20,
+      "train_count": 14,
+      "val_count": 3,
+      "test_count": 3,
+      "train_percent": 70.0,
+      "val_percent": 15.0,
+      "test_percent": 15.0
+    },
+    "mobile_phones": {
+      "category": "mobile_phones",
+      "raw_count": 20,
+      "train_count": 14,
+      "val_count": 3,
+      "test_count": 3,
+      "train_percent": 70.0,
+      "val_percent": 15.0,
+      "test_percent": 15.0
+    },
+    "laptops": {
+      "category": "laptops",
+      "raw_count": 20,
+      "train_count": 14,
+      "val_count": 3,
+      "test_count": 3,
+      "train_percent": 70.0,
+      "val_percent": 15.0,
+      "test_percent": 15.0
+    },
+    "books": {
+      "category": "books",
+      "raw_count": 20,
+      "train_count": 14,
+      "val_count": 3,
+      "test_count": 3,
+      "train_percent": 70.0,
+      "val_percent": 15.0,
+      "test_percent": 15.0
+    },
+    "watches": {
+      "category": "watches",
+      "raw_count": 20,
+      "train_count": 14,
+      "val_count": 3,
+      "test_count": 3,
+      "train_percent": 70.0,
+      "val_percent": 15.0,
+      "test_percent": 15.0
+    },
+    "bottles": {
+      "category": "bottles",
+      "raw_count": 20,
+      "train_count": 14,
+      "val_count": 3,
+      "test_count": 3,
+      "train_percent": 70.0,
+      "val_percent": 15.0,
+      "test_percent": 15.0
+    },
+    "keys": {
+      "category": "keys",
+      "raw_count": 20,
+      "train_count": 14,
+      "val_count": 3,
+      "test_count": 3,
+      "train_percent": 70.0,
+      "val_percent": 15.0,
+      "test_percent": 15.0
+    },
+    "wallets": {
+      "category": "wallets",
+      "raw_count": 20,
+      "train_count": 14,
+      "val_count": 3,
+      "test_count": 3,
+      "train_percent": 70.0,
+      "val_percent": 15.0,
+      "test_percent": 15.0
+    }
+  }
+}
