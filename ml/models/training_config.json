@@ -1,0 +1,113 @@
+{
+  "architecture": "MobileNetV2 (Transfer Learning)",
+  "backbone_pretrained": "ImageNet (MobileNet_V2_Weights.DEFAULT)",
+  "num_classes": 8,
+  "classes": [
+    "bags",
+    "books",
+    "bottles",
+    "keys",
+    "laptops",
+    "mobile_phones",
+    "wallets",
+    "watches"
+  ],
+  "dataset_size": {
+    "train": 112,
+    "val": 24,
+    "total_used": 136
+  },
+  "input_resolution": [
+    224,
+    224,
+    3
+  ],
+  "hyperparameters": {
+    "batch_size": 16,
+    "max_epochs": 15,
+    "completed_epochs": 15,
+    "best_epoch": 12,
+    "initial_lr": 0.0008,
+    "optimizer": "AdamW (weight_decay=1e-4)",
+    "loss_function": "CrossEntropyLoss (label_smoothing=0.05)",
+    "scheduler": "CosineAnnealingLR",
+    "random_seed": 42
+  },
+  "metrics": {
+    "best_val_accuracy": 75.0,
+    "best_val_loss": 1.0438,
+    "final_train_accuracy": 99.11,
+    "final_train_loss": 0.3101,
+    "training_duration_seconds": 137.46
+  },
+  "history": {
+    "train_loss": [
+      2.0227,
+      1.5321,
+      0.8591,
+      0.5413,
+      0.4477,
+      0.4252,
+      0.3684,
+      0.3872,
+      0.3462,
+      0.3471,
+      0.3131,
+      0.3184,
+      0.3169,
+      0.3107,
+      0.3101
+    ],
+    "train_acc": [
+      23.21,
+      69.64,
+      85.71,
+      94.64,
+      96.43,
+      96.43,
+      98.21,
+      98.21,
+      99.11,
+      98.21,
+      100.0,
+      99.11,
+      99.11,
+      100.0,
+      99.11
+    ],
+    "val_loss": [
+      1.8506,
+      1.3605,
+      1.2556,
+      1.3446,
+      1.2535,
+      1.2619,
+      1.2274,
+      1.126,
+      1.1508,
+      1.0967,
+      1.0448,
+      1.0438,
+      1.0767,
+      1.1045,
+      1.1228
+    ],
+    "val_acc": [
+      50.0,
+      66.67,
+      54.17,
+      58.33,
+      66.67,
+      62.5,
+      62.5,
+      66.67,
+      66.67,
+      75.0,
+      75.0,
+      75.0,
+      70.83,
+      70.83,
+      70.83
+    ]
+  }
+}

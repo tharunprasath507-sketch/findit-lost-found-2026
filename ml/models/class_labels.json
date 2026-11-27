@@ -1,0 +1,33 @@
+{
+  "class_to_idx": {
+    "bags": 0,
+    "books": 1,
+    "bottles": 2,
+    "keys": 3,
+    "laptops": 4,
+    "mobile_phones": 5,
+    "wallets": 6,
+    "watches": 7
+  },
+  "idx_to_class": {
+    "0": "bags",
+    "1": "books",
+    "2": "bottles",
+    "3": "keys",
+    "4": "laptops",
+    "5": "mobile_phones",
+    "6": "wallets",
+    "7": "watches"
+  },
+  "categories": [
+    "bags",
+    "books",
+    "bottles",
+    "keys",
+    "laptops",
+    "mobile_phones",
+    "wallets",
+    "watches"
+  ],
+  "num_classes": 8
+}
