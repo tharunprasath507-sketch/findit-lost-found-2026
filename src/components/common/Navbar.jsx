@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { CampusMapModal } from './CampusMapModal';
+import { AIModelModal } from './AIModelModal';
 import { 
   Search, 
   Bell, 
@@ -37,6 +38,7 @@ export const Navbar = () => {
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
   const [mapModalOpen, setMapModalOpen] = useState(false);
+  const [aiModalOpen, setAiModalOpen] = useState(false);
   const [quickSearch, setQuickSearch] = useState('');
 
   const userRef = useRef(null);
@@ -125,6 +127,17 @@ export const Navbar = () => {
               <Map className="w-3.5 h-3.5 text-brand-600" />
               <span>Campus Map</span>
               <span className="text-[10px] font-bold px-1.5 py-0.2 bg-white rounded border border-slate-200 text-slate-500">Live</span>
+            </button>
+
+            {/* AI Vision Model Specs Button */}
+            <button
+              onClick={() => setAiModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-all shadow-2xs"
+              title="MobileNetV2 AI Vision Specs & Live Status"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              <span className="hidden sm:inline">AI Vision</span>
+              <span className="text-[10px] font-black px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded border border-emerald-200">Active</span>
             </button>
 
             {/* Desktop Nav Links */}
@@ -470,6 +483,9 @@ export const Navbar = () => {
 
       {/* RIT Campus Map Modal */}
       <CampusMapModal isOpen={mapModalOpen} onClose={() => setMapModalOpen(false)} />
+
+      {/* AI Vision Model Specs Modal */}
+      <AIModelModal isOpen={aiModalOpen} onClose={() => setAiModalOpen(false)} />
     </>
   );
 };

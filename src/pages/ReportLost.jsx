@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { CATEGORIES, LOCATIONS } from '../data/mockData';
+import { predictImageCategory, extractImageEmbedding } from '../services/aiService';
 import { 
   PlusCircle, 
   MapPin, 
@@ -11,7 +12,10 @@ import {
   ArrowRight, 
   Sparkles,
   Building2,
-  GraduationCap
+  GraduationCap,
+  CheckCircle2,
+  Zap,
+  RotateCcw
 } from 'lucide-react';
 
 const SAMPLE_LOST_IMAGES = [
@@ -38,10 +42,13 @@ export const ReportLost = () => {
     serialMasked: '',
     reward: 100,
     urgency: 'high',
-    image: SAMPLE_LOST_IMAGES[0]
+    image: SAMPLE_LOST_IMAGES[0],
+    embedding: null
   });
 
   const [activeStep, setActiveStep] = useState(1);
+  const [aiAnalyzing, setAiAnalyzing] = useState(false);
+  const [aiPrediction, setAiPrediction] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -49,18 +56,44 @@ export const ReportLost = () => {
   };
 
   const handleImageSelect = (url) => {
-    setFormData(prev => ({ ...prev, image: url }));
+    setFormData(prev => ({ ...prev, image: url, embedding: null }));
+    setAiPrediction(null);
   };
 
-  const handleCustomImageUpload = (e) => {
-    const file = e.target.files[0];
+  const handleCustomImageUpload = async (e) => {
+    const file = e.target.files?.[0];
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
         setFormData(prev => ({ ...prev, image: reader.result }));
-        showToast('Photo uploaded successfully', 'success');
       };
       reader.readAsDataURL(file);
+
+      // Run live AI classification & feature vector extraction
+      setAiAnalyzing(true);
+      try {
+        const [predRes, embRes] = await Promise.all([
+          predictImageCategory(file),
+          extractImageEmbedding(file)
+        ]);
+
+        if (predRes.success) {
+          setAiPrediction(predRes);
+          setFormData(prev => ({
+            ...prev,
+            category: predRes.predicted_category,
+            title: prev.title.trim() ? prev.title : predRes.display_name,
+            embedding: embRes.success ? embRes.embedding : null
+          }));
+          showToast(`MobileNetV2 identified: ${predRes.display_name} (${predRes.confidence_percent}%)`, 'success');
+        } else {
+          showToast('Photo uploaded (AI model service standby)', 'info');
+        }
+      } catch (err) {
+        console.warn('AI inference warning:', err);
+      } finally {
+        setAiAnalyzing(false);
+      }
     }
   };
 
@@ -84,7 +117,8 @@ export const ReportLost = () => {
       serialMasked: formData.serialMasked,
       reward: Number(formData.reward) || 0,
       urgency: formData.urgency,
-      image: formData.image
+      image: formData.image,
+      embedding: formData.embedding
     };
 
     const createdItem = addItem(submission);
@@ -104,7 +138,7 @@ export const ReportLost = () => {
           Report a Lost Belonging
         </h1>
         <p className="text-xs sm:text-sm text-slate-500">
-          Cross-referenced immediately across RIT Security Desk logs, Central Library, and hostel managers.
+          Cross-referenced immediately across RIT Security Desk logs, Central Library, and hostel managers with MobileNetV2 AI Matching.
         </p>
       </div>
 
@@ -113,7 +147,7 @@ export const ReportLost = () => {
         {[
           { step: 1, label: 'Item Identification' },
           { step: 2, label: 'Campus Zone & Time' },
-          { step: 3, label: 'Photo & Reward' }
+          { step: 3, label: 'Photo & AI Match' }
         ].map((s) => (
           <div key={s.step} className="flex items-center gap-2">
             <button
@@ -130,7 +164,7 @@ export const ReportLost = () => {
               {activeStep > s.step ? '✓' : s.step}
             </button>
             <span className={`text-xs font-bold hidden sm:inline ${
-              activeStep === s.step ? 'text-slate-900' : 'text-slate-400'
+              activeStep === s.step ? 'text-brand-700' : 'text-slate-400'
             }`}>
               {s.label}
             </span>
@@ -138,15 +172,15 @@ export const ReportLost = () => {
         ))}
       </div>
 
-      {/* Form Card */}
-      <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-elevated space-y-6">
+      {/* Form Container */}
+      <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-slate-200/90 shadow-elevated p-6 sm:p-10">
         
-        {/* STEP 1: Basic Details */}
+        {/* STEP 1: Basic Information */}
         {activeStep === 1 && (
           <div className="space-y-5 animate-fade-in">
             <div className="border-b border-slate-100 pb-3">
-              <h3 className="text-base font-black text-slate-900">Step 1: Item Details</h3>
-              <p className="text-xs text-slate-500">Specify details so fellow RIT students or faculty can identify it.</p>
+              <h3 className="text-base font-black text-slate-900">Step 1: Item Identification</h3>
+              <p className="text-xs text-slate-500">Specify the primary attributes of what you misplaced on campus.</p>
             </div>
 
             <div>
@@ -157,10 +191,10 @@ export const ReportLost = () => {
                 type="text"
                 required
                 name="title"
-                placeholder="e.g. Casio fx-991CW Calculator with blue sticker"
+                placeholder="e.g. Casio Scientific Calculator fx-991CW with initials TP"
                 value={formData.title}
                 onChange={handleChange}
-                className="w-full px-4 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-500 outline-none"
+                className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-500 outline-none transition-colors"
               />
             </div>
 
@@ -281,20 +315,18 @@ export const ReportLost = () => {
                 onChange={handleChange}
                 className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-500 outline-none font-semibold text-slate-700"
               >
-                {LOCATIONS.map(loc => (
-                  <option key={loc} value={loc}>{loc}</option>
+                {LOCATIONS.map((loc, idx) => (
+                  <option key={idx} value={loc}>{loc}</option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                Specific Room, Desk, or Bus Number (Optional)
-              </label>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Specific Room / Desk / Floor</label>
               <input
                 type="text"
                 name="customLocation"
-                placeholder="e.g. Exam Hall 204 Desk 14, or Bus 12 middle row"
+                placeholder="e.g. 2nd Floor Exam Hall 204, Desk Row 4 right side"
                 value={formData.customLocation}
                 onChange={handleChange}
                 className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-500 outline-none"
@@ -341,12 +373,12 @@ export const ReportLost = () => {
           </div>
         )}
 
-        {/* STEP 3: Photos, Reward & Urgency */}
+        {/* STEP 3: Photos, Reward & AI Auto-Classification */}
         {activeStep === 3 && (
           <div className="space-y-6 animate-fade-in">
             <div className="border-b border-slate-100 pb-3">
-              <h3 className="text-base font-black text-slate-900">Step 3: Item Photo & Recovery Incentive</h3>
-              <p className="text-xs text-slate-500">Pick a catalog sample or upload a photo.</p>
+              <h3 className="text-base font-black text-slate-900">Step 3: Item Photo & AI Auto-Classification</h3>
+              <p className="text-xs text-slate-500">Pick a catalog sample or upload a photo to auto-detect category via MobileNetV2.</p>
             </div>
 
             <div>
@@ -358,8 +390,8 @@ export const ReportLost = () => {
 
                 <div className="space-y-3 flex-1">
                   <div>
-                    <label className="inline-flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer transition-colors">
-                      <Upload className="w-4 h-4" /> Upload Custom Photo
+                    <label className="inline-flex items-center gap-2 px-4 py-2 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 rounded-xl text-xs font-bold cursor-pointer transition-colors shadow-xs">
+                      <Upload className="w-4 h-4 text-brand-600" /> Upload Custom Photo for AI Detection
                       <input
                         type="file"
                         accept="image/*"
@@ -390,6 +422,68 @@ export const ReportLost = () => {
               </div>
             </div>
 
+            {/* AI Auto-Classification Feedback Widget */}
+            {aiAnalyzing && (
+              <div className="p-4 rounded-2xl bg-brand-50 border border-brand-200 flex items-center gap-3">
+                <Sparkles className="w-5 h-5 text-brand-600 animate-spin shrink-0" />
+                <div className="flex-1">
+                  <p className="text-xs font-black text-brand-900">
+                    MobileNetV2 Vision Model Analyzing Photo...
+                  </p>
+                  <p className="text-[11px] text-brand-700">
+                    Extracting 1,280-dimensional feature vector and predicting category...
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {aiPrediction && !aiAnalyzing && (
+              <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <span className="text-xs font-black uppercase tracking-wider text-emerald-900">
+                      AI Auto-Categorized: {aiPrediction.display_name}
+                    </span>
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-600 text-white shadow-xs">
+                    {aiPrediction.confidence_percent}% Confidence
+                  </span>
+                </div>
+
+                <p className="text-xs text-emerald-800">
+                  {aiPrediction.description} Category automatically updated to <strong>{formData.category}</strong>.
+                </p>
+
+                {aiPrediction.top_predictions?.length > 1 && (
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-slate-500 block mb-1">
+                      Alternative Predictions (click to switch):
+                    </span>
+                    <div className="flex gap-2 flex-wrap">
+                      {aiPrediction.top_predictions.map((p) => (
+                        <button
+                          key={p.category}
+                          type="button"
+                          onClick={() => {
+                            setFormData(prev => ({ ...prev, category: p.category }));
+                            showToast(`Category updated to ${p.display_name}`, 'info');
+                          }}
+                          className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+                            formData.category === p.category
+                              ? 'bg-emerald-700 text-white shadow-xs'
+                              : 'bg-white text-slate-700 border border-emerald-200 hover:bg-emerald-100'
+                          }`}
+                        >
+                          {p.display_name} ({p.confidence_percent}%)
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Urgency & Reward */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
@@ -418,19 +512,18 @@ export const ReportLost = () => {
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Optional Cash Reward (₹ INR)
+                  Finder Reward (₹ INR)
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-2.5 text-xs font-black text-slate-400">₹</span>
+                  <span className="absolute left-3 top-2.5 text-xs font-bold text-slate-400">₹</span>
                   <input
                     type="number"
                     min="0"
                     step="50"
                     name="reward"
-                    placeholder="100"
                     value={formData.reward}
                     onChange={handleChange}
-                    className="w-full pl-8 pr-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-500 outline-none font-bold"
+                    className="w-full pl-7 pr-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-500 outline-none font-bold text-slate-800"
                   />
                 </div>
               </div>
@@ -446,10 +539,9 @@ export const ReportLost = () => {
               </button>
               <button
                 type="submit"
-                className="px-7 py-3 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-lost-600 to-amber-600 hover:from-lost-700 hover:to-amber-700 text-white shadow-elevated flex items-center gap-2"
+                className="px-8 py-3 rounded-xl text-xs font-black bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg flex items-center gap-2"
               >
-                <Sparkles className="w-4 h-4 text-amber-200" />
-                Publish to RIT Campus Feed
+                <PlusCircle className="w-4 h-4" /> Submit Lost Item Report
               </button>
             </div>
           </div>

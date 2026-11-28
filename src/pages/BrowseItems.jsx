@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { ItemCard } from '../components/common/ItemCard';
+import { VisualSearchModal } from '../components/common/VisualSearchModal';
 import { CATEGORIES, LOCATIONS } from '../data/mockData';
 import { 
   Search, 
@@ -21,6 +22,7 @@ import {
 export const BrowseItems = () => {
   const { items, filterState, setFilterState, navigate } = useApp();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [visualModalOpen, setVisualModalOpen] = useState(false);
 
   // Filter handlers
   const handleTypeChange = (type) => {
@@ -125,7 +127,14 @@ export const BrowseItems = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 self-start md:self-auto">
+          <div className="flex items-center gap-3 self-start md:self-auto flex-wrap">
+            <button
+              onClick={() => setVisualModalOpen(true)}
+              className="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white flex items-center gap-1.5 shadow-sm transition-all"
+            >
+              <Sparkles className="w-4 h-4 text-amber-300" />
+              AI Visual Search
+            </button>
             <button
               onClick={() => navigate('report-lost')}
               className="px-4 py-2.5 rounded-xl text-xs font-black bg-lost-50 text-lost-700 border border-lost-200/80 hover:bg-lost-100 transition-colors flex items-center gap-1.5 shadow-xs"
@@ -410,6 +419,11 @@ export const BrowseItems = () => {
         </main>
 
       </div>
+
+      <VisualSearchModal 
+        isOpen={visualModalOpen} 
+        onClose={() => setVisualModalOpen(false)} 
+      />
 
     </div>
   );

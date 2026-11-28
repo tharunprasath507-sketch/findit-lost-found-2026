@@ -52,7 +52,7 @@ export const ItemCard = ({ item, viewMode = 'grid' }) => {
               )}
               {hasMatch && (
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">
-                  <Sparkles className="w-3 h-3 text-indigo-600" /> AI Matched
+                  <Sparkles className="w-3 h-3 text-indigo-600" /> {item.matches[0].score}% AI Matched
                 </span>
               )}
             </div>

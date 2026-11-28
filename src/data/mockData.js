@@ -28,13 +28,18 @@ export const LOCATIONS = [
 
 export const CATEGORIES = [
   { id: 'all', name: 'All Categories', icon: 'Layers' },
+  { id: 'bags', name: 'Bags & Backpacks', icon: 'Briefcase' },
+  { id: 'books', name: 'Books & Notebooks', icon: 'BookOpen' },
+  { id: 'bottles', name: 'Bottles & Flasks', icon: 'Coffee' },
+  { id: 'keys', name: 'Keys & Keychains', icon: 'Key' },
+  { id: 'laptops', name: 'Laptops & Computers', icon: 'Laptop' },
+  { id: 'mobile_phones', name: 'Mobile Phones', icon: 'Smartphone' },
+  { id: 'wallets', name: 'Wallets & Cardholders', icon: 'Wallet' },
+  { id: 'watches', name: 'Watches & Wearables', icon: 'Watch' },
   { id: 'electronics', name: 'Laptops & Gadgets', icon: 'Laptop' },
   { id: 'id-cards', name: 'RIT ID Cards & Documents', icon: 'FileText' },
   { id: 'calculators', name: 'Calculators & Stationary', icon: 'Calculator' },
-  { id: 'keys', name: 'Vehicle & Room Keys', icon: 'Key' },
   { id: 'audio', name: 'Earbuds & Headphones', icon: 'Headphones' },
-  { id: 'wallets', name: 'Wallets & Money Pouches', icon: 'Wallet' },
-  { id: 'bags', name: 'Backpacks & Lab Coats', icon: 'Briefcase' },
   { id: 'wearables', name: 'Watches & Eyewear', icon: 'Watch' },
   { id: 'other', name: 'Other Campus Belongings', icon: 'HelpCircle' }
 ];

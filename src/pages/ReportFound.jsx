@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { CATEGORIES, LOCATIONS } from '../data/mockData';
+import { predictImageCategory, extractImageEmbedding } from '../services/aiService';
 import { 
   CheckCircle, 
   MapPin, 
@@ -11,7 +12,9 @@ import {
   ArrowRight, 
   HelpCircle, 
   Building2,
-  Info
+  Info,
+  Sparkles,
+  CheckCircle2
 } from 'lucide-react';
 
 const SAMPLE_FOUND_IMAGES = [
@@ -36,23 +39,52 @@ export const ReportFound = () => {
     description: '',
     safeCustodyLocation: 'RIT Main Security Gate 1 Lost Property Locker',
     verificationQuestion: '',
-    image: SAMPLE_FOUND_IMAGES[0]
+    image: SAMPLE_FOUND_IMAGES[0],
+    embedding: null
   });
+
+  const [aiAnalyzing, setAiAnalyzing] = useState(false);
+  const [aiPrediction, setAiPrediction] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleCustomImageUpload = (e) => {
-    const file = e.target.files[0];
+  const handleCustomImageUpload = async (e) => {
+    const file = e.target.files?.[0];
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
         setFormData(prev => ({ ...prev, image: reader.result }));
-        showToast('Photo uploaded successfully', 'success');
       };
       reader.readAsDataURL(file);
+
+      // Run real-time AI classification & embedding extraction
+      setAiAnalyzing(true);
+      try {
+        const [predRes, embRes] = await Promise.all([
+          predictImageCategory(file),
+          extractImageEmbedding(file)
+        ]);
+
+        if (predRes.success) {
+          setAiPrediction(predRes);
+          setFormData(prev => ({
+            ...prev,
+            category: predRes.predicted_category,
+            title: prev.title.trim() ? prev.title : `Found ${predRes.display_name}`,
+            embedding: embRes.success ? embRes.embedding : null
+          }));
+          showToast(`MobileNetV2 identified item as: ${predRes.display_name} (${predRes.confidence_percent}%)`, 'success');
+        } else {
+          showToast('Photo uploaded successfully', 'info');
+        }
+      } catch (err) {
+        console.warn('AI classification warning:', err);
+      } finally {
+        setAiAnalyzing(false);
+      }
     }
   };
 
@@ -77,7 +109,8 @@ export const ReportFound = () => {
       verificationQuestion: formData.verificationQuestion,
       reward: 0,
       urgency: 'normal',
-      image: formData.image
+      image: formData.image,
+      embedding: formData.embedding
     };
 
     const createdItem = addItem(submission);
@@ -101,32 +134,32 @@ export const ReportFound = () => {
         </p>
       </div>
 
-      {/* Main Form Card */}
-      <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-elevated space-y-6">
+      {/* Form Container */}
+      <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-slate-200/90 shadow-elevated p-6 sm:p-10 space-y-8">
         
-        {/* Section 1: Item Basic Info */}
+        {/* Section 1: Basic Info */}
         <div className="space-y-4">
           <h3 className="text-base font-black text-slate-900 pb-2 border-b border-slate-100 flex items-center gap-2">
             <span className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">1</span>
-            What Did You Pick Up?
+            Item Identification
           </h3>
 
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5">
-              Found Item Title <span className="text-rose-500">*</span>
+              Item Title <span className="text-rose-500">*</span>
             </label>
             <input
               type="text"
               required
               name="title"
-              placeholder="e.g. Casio fx-991CW Calculator found in Library"
+              placeholder="e.g. Scientific Calculator found on Bench near Library entrance"
               value={formData.title}
               onChange={handleChange}
               className="w-full px-4 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-emerald-500 outline-none font-semibold text-slate-800"
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1.5">Category</label>
               <select
@@ -142,12 +175,24 @@ export const ReportFound = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">Brand / Color</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Brand / Make</label>
               <input
                 type="text"
                 name="brand"
-                placeholder="e.g. Casio / Black"
+                placeholder="e.g. Casio, Dell, Apple"
                 value={formData.brand}
+                onChange={handleChange}
+                className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-emerald-500 outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Color</label>
+              <input
+                type="text"
+                name="color"
+                placeholder="e.g. Matte Black"
+                value={formData.color}
                 onChange={handleChange}
                 className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-emerald-500 outline-none"
               />
@@ -155,16 +200,18 @@ export const ReportFound = () => {
           </div>
         </div>
 
-        {/* Section 2: Discovery Location & Safe Custody */}
+        {/* Section 2: Location and Time */}
         <div className="space-y-4 pt-4">
           <h3 className="text-base font-black text-slate-900 pb-2 border-b border-slate-100 flex items-center gap-2">
             <span className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">2</span>
-            Discovery Location & Safe Custody Handover Point
+            Found Location & Campus Handover Point
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">Date Found</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Date Found <span className="text-rose-500">*</span>
+              </label>
               <input
                 type="date"
                 required
@@ -176,7 +223,7 @@ export const ReportFound = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">Time Found</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Approximate Time</label>
               <input
                 type="time"
                 name="time"
@@ -189,7 +236,7 @@ export const ReportFound = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">Found at Campus Zone</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Campus Zone Where Found</label>
               <select
                 name="location"
                 value={formData.location}
@@ -265,11 +312,11 @@ export const ReportFound = () => {
           </div>
         </div>
 
-        {/* Section 4: Photo */}
+        {/* Section 4: Photo & AI Auto-Classification */}
         <div className="space-y-4 pt-4">
           <h3 className="text-base font-black text-slate-900 pb-2 border-b border-slate-100 flex items-center gap-2">
             <span className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">4</span>
-            Item Photo
+            Item Photo & AI Vision Detection
           </h3>
 
           <div className="flex flex-col sm:flex-row gap-5 items-center">
@@ -278,8 +325,8 @@ export const ReportFound = () => {
             </div>
 
             <div className="space-y-3 flex-1">
-              <label className="inline-flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer transition-colors">
-                <Upload className="w-4 h-4" /> Upload Photo
+              <label className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold cursor-pointer transition-colors shadow-xs">
+                <Upload className="w-4 h-4 text-emerald-600" /> Upload Photo for AI Auto-Tagging
                 <input
                   type="file"
                   accept="image/*"
@@ -295,7 +342,7 @@ export const ReportFound = () => {
                     <button
                       key={i}
                       type="button"
-                      onClick={() => setFormData(p => ({ ...p, image: img }))}
+                      onClick={() => setFormData(p => ({ ...p, image: img, embedding: null }))}
                       className={`w-10 h-10 rounded-lg overflow-hidden border-2 transition-all ${
                         formData.image === img ? 'border-emerald-600 ring-2 ring-emerald-200' : 'border-transparent'
                       }`}
@@ -307,6 +354,40 @@ export const ReportFound = () => {
               </div>
             </div>
           </div>
+
+          {/* AI Feedback */}
+          {aiAnalyzing && (
+            <div className="p-4 rounded-2xl bg-brand-50 border border-brand-200 flex items-center gap-3">
+              <Sparkles className="w-5 h-5 text-brand-600 animate-spin shrink-0" />
+              <div className="flex-1">
+                <p className="text-xs font-black text-brand-900">
+                  MobileNetV2 Analyzing Found Item Photo...
+                </p>
+                <p className="text-[11px] text-brand-700">
+                  Extracting feature embedding to match against lost item reports...
+                </p>
+              </div>
+            </div>
+          )}
+
+          {aiPrediction && !aiAnalyzing && (
+            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span className="text-xs font-black uppercase tracking-wider text-emerald-900">
+                    AI Auto-Identified: {aiPrediction.display_name}
+                  </span>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-600 text-white shadow-xs">
+                  {aiPrediction.confidence_percent}% Confidence
+                </span>
+              </div>
+              <p className="text-xs text-emerald-800">
+                {aiPrediction.description}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Submit Button */}
